@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/create-checkout-session", "destination": "/api/create-checkout-session" },
+    { "source": "/config", "destination": "/api/config" },
+    { "source": "/session-status", "destination": "/api/session-status" }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "stripe_publishable_key": "",
+  "stripe_secret_key": "",
+  "stripe_price_id": "",
+  "meta_pixel_id": ""
+}

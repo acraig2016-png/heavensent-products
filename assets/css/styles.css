@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+:root {
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Step Into The Kingdom Mat Accent Palette */
+  --mat-sky: #0ea5e9;
+  --mat-sky-dark: #0284c7;
+  --mat-coral: #f43f5e;
+  --mat-coral-dark: #e11d48;
+  --mat-magenta: #d946ef;
+  --mat-magenta-dark: #c026d3;
+  --mat-gold: #eab308;
+  --mat-gold-light: #facc15;
+  --mat-green: #22c55e;
+  --mat-green-dark: #16a34a;
+  --mat-navy: #0f172a;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+.font-serif-title {
+  font-family: var(--font-serif);
+}
+
+/* Mat-Inspired Multi-Color Accent Gradients */
+.bg-mat-rainbow {
+  background: linear-gradient(
+    90deg,
+    #0ea5e9 0%,
+    #22c55e 25%,
+    #facc15 50%,
+    #f43f5e 75%,
+    #d946ef 100%
+  );
+}
+
+.bg-mat-cta {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 52%, #d946ef 100%);
+}
+
+.bg-mat-cta:hover {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 52%, #c026d3 100%);
+}
+
+.bg-mat-sky-glow {
+  background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #fdf4ff 100%);
+}
+
+.text-mat-gradient {
+  background: linear-gradient(135deg, #0284c7 0%, #d946ef 55%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mat-card-shadow {
+  box-shadow: 0 20px 45px -15px rgba(14, 165, 233, 0.22);
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
