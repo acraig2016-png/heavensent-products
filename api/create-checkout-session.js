@@ -3,7 +3,6 @@
 
 import {
   MIN_ORDER_QTY,
-  MAX_ORDER_QTY,
   UNIT_PRICE_CENTS,
 } from "./shipping-rates.js";
 
@@ -24,9 +23,9 @@ export default async function handler(req, res) {
   } = req.body || {};
 
   const parsedQty = Number(quantity);
-  if (!Number.isFinite(parsedQty) || parsedQty < MIN_ORDER_QTY || parsedQty > MAX_ORDER_QTY) {
+  if (!Number.isFinite(parsedQty) || parsedQty < MIN_ORDER_QTY) {
     return res.status(400).json({
-      error: `Quantity must be between ${MIN_ORDER_QTY} and ${MAX_ORDER_QTY} game mats per online order.`,
+      error: `Quantity must be at least ${MIN_ORDER_QTY} game mat per order.`,
     });
   }
   const gameQty = Math.floor(parsedQty);

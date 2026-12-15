@@ -2,14 +2,13 @@
  * Step Into The Kingdom — Website & Embedded Stripe Checkout Logic
  * Heaven Sent Products, LLC
  *
- * - Giant 4 ft × 6 ft floor game mat ($160 each, quantity 1–5)
+ * - Giant 4 ft × 6 ft floor game mat ($160 each)
  * - Env-driven Stripe Publishable Key & optional Meta Pixel (NEXT_PUBLIC_META_PIXEL_ID)
  */
 
 const CONFIG = {
   basePrice: 160.00,
   minQty: 1,
-  maxQty: 5,
 };
 
 let activeEmbeddedCheckout = null;
@@ -64,10 +63,10 @@ async function initMetaPixelFromConfig() {
 function clampQty(value) {
   const parsed = parseInt(value, 10);
   if (!Number.isFinite(parsed)) return CONFIG.minQty;
-  return Math.max(CONFIG.minQty, Math.min(CONFIG.maxQty, parsed));
+  return Math.max(CONFIG.minQty, parsed);
 }
 
-// Order Prompt Modal (Quantity 1–5, Address & Referral)
+// Order Prompt Modal (Quantity, Address & Referral)
 function initOrderPromptModal() {
   const modal = document.getElementById('order-prompt-modal');
   const closeBtn = document.getElementById('close-order-modal-btn');
@@ -97,11 +96,14 @@ function initOrderPromptModal() {
   if (qtyPlusBtn && qtyInput) {
     qtyPlusBtn.addEventListener('click', () => {
       const current = clampQty(qtyInput.value);
-      if (current < CONFIG.maxQty) {
-        qtyInput.value = String(current + 1);
-        updateLiveRate();
-      }
+      qtyInput.value = String(current + 1);
+      updateLiveRate();
     });
+  }
+
+  if (qtyInput) {
+    qtyInput.addEventListener('input', () => updateLiveRate(false));
+    qtyInput.addEventListener('change', () => updateLiveRate(true));
   }
 
   openButtons.forEach((btn) => {
@@ -111,19 +113,14 @@ function initOrderPromptModal() {
     });
   });
 
-  function updateLiveRate() {
+  function updateLiveRate(normalizeInput = true) {
     const qty = clampQty(qtyInput?.value);
-    if (qtyInput) qtyInput.value = String(qty);
+    if (qtyInput && normalizeInput) qtyInput.value = String(qty);
 
     if (qtyMinusBtn) {
       qtyMinusBtn.disabled = qty <= CONFIG.minQty;
       qtyMinusBtn.classList.toggle('opacity-40', qty <= CONFIG.minQty);
       qtyMinusBtn.classList.toggle('cursor-not-allowed', qty <= CONFIG.minQty);
-    }
-    if (qtyPlusBtn) {
-      qtyPlusBtn.disabled = qty >= CONFIG.maxQty;
-      qtyPlusBtn.classList.toggle('opacity-40', qty >= CONFIG.maxQty);
-      qtyPlusBtn.classList.toggle('cursor-not-allowed', qty >= CONFIG.maxQty);
     }
 
     const subtotal = qty * CONFIG.basePrice;

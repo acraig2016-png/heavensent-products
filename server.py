@@ -20,7 +20,6 @@ PORT = int(os.environ.get("PORT", "8000"))
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
 MIN_ORDER_QTY = 1
-MAX_ORDER_QTY = 5
 UNIT_PRICE_CENTS = 16000  # $160.00
 
 
@@ -175,12 +174,12 @@ class StepIntoTheKingdomHandler(http.server.SimpleHTTPRequestHandler):
             except (TypeError, ValueError):
                 quantity = 0
 
-            if quantity < MIN_ORDER_QTY or quantity > MAX_ORDER_QTY:
+            if quantity < MIN_ORDER_QTY:
                 self.send_response(400)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
                 self.wfile.write(json.dumps({
-                    "error": f"Quantity must be between {MIN_ORDER_QTY} and {MAX_ORDER_QTY} game mats per online order."
+                    "error": f"Quantity must be at least {MIN_ORDER_QTY} game mat per order."
                 }).encode("utf-8"))
                 return
 
